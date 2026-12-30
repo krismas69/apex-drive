@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SFM4tUhxKwIhyZhhpmqkePP+1s1XLJKL2lPzPaLR4uI='; style-src 'sha256-ZL9XsGfMOiogdHl04oYcluxV8WQVJ0uxVefytlkDjCk='; img-src data: blob:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2OAm+eu3SMKz6O9njzmQu35T910d7Y8pJrpvHJAhZEQ='; style-src 'sha256-2+AFuMvIxlDS8PwqO2zstyCaCGGY+Gb4okJ4rM6ILlU='; img-src data: blob:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a111c">
@@ -166,6 +166,11 @@ body[data-state=play][data-camera="0"] #prompt{font-size:12px;bottom:1.5vh}
 #clips .clipRow{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
 #clips .primary{background:#e2342a;justify-content:center;min-width:0;margin:6px 0 10px}
 #clipStatus{overflow-wrap:anywhere;min-height:1.55em}
+#graphics{padding:0 15px;height:40px;border-radius:20px;font-size:14px;background:#0b111bbb;border:1px solid #ffffff47}
+#graphics:hover{background:#324259}
+body:not([data-state=menu]) #graphics{display:none}
+@media(max-width:600px){#graphics{position:fixed;right:var(--edge);top:calc(var(--top) + 43px);height:30px;font-size:12px;padding:0 10px}}
+@media(max-height:650px){section button{height:39px;margin-top:5px}#panel{align-items:safe center}}
 </style>
 </head>
 <body data-state="menu">
@@ -174,6 +179,7 @@ body[data-state=play][data-camera="0"] #prompt{font-size:12px;bottom:1.5vh}
   <header>
     <div class="brand"><svg viewBox="0 0 59 35" aria-hidden="true"><path fill="#ff4335" d="M0 34 24 1h11L11 34zm16 0L40 1h7L59 34H46l-6-17-12 17z"/></svg>APEX<span>DRIVE</span></div>
     <nav>
+      <button id="graphics" title="Сменить качество графики · G">Графика · Авто</button>
       <button id="help" class="icon" title="Управление" aria-label="Управление"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></svg></button>
       <button id="sound" class="icon" title="Звук" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15.5 9a5 5 0 0 1 0 6M18 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg></button>
       <button id="full" class="icon" title="На весь экран · F" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
@@ -201,7 +207,7 @@ body[data-state=play][data-camera="0"] #prompt{font-size:12px;bottom:1.5vh}
     </div>
     <button id="start" class="primary" disabled><span>Загрузка…</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
   </main>
-  <footer><span>WINTER RALLY &nbsp; / &nbsp; 0.8.0</span><span id="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Вождение <kbd>C</kbd> Камера</span></footer>
+  <footer><span>WINTER RALLY &nbsp; / &nbsp; 0.9.0</span><span id="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Вождение <kbd>C</kbd> Камера</span></footer>
   <aside id="map"><svg viewBox="0 0 184 200"><path id="trackShadow"/><path id="track"/><circle id="pin" r="5.8"/></svg></aside>
   <div id="hud">
     <div id="trip">
@@ -222,6 +228,7 @@ body[data-state=play][data-camera="0"] #prompt{font-size:12px;bottom:1.5vh}
       <h2>Пауза</h2>
       <button class="primary" id="resume">Продолжить</button>
       <button id="sourcePause" title="Выбрать MP3 двигателя">Звук GT3</button>
+      <button id="graphicsPause">Графика · Авто</button>
       <button id="changeTime">Сменить время суток</button>
       <button id="restart">Начать заново</button>
       <button id="keys">Управление</button>
@@ -232,7 +239,8 @@ body[data-state=play][data-camera="0"] #prompt{font-size:12px;bottom:1.5vh}
       <dl>
         <dt>Газ / тормоз и задний ход</dt><dd>W / S</dd>
         <dt>Поворот</dt><dd>A / D</dd>
-        <dt>Ручной тормоз</dt><dd>Пробел</dd>
+        <dt>Ручник / с газом</dt><dd>Пробел / W + Пробел</dd>
+        <dt>Качество графики</dt><dd>G</dd>
         <dt>Смена камеры</dt><dd>C</dd>
         <dt>Осмотр из салона</dt><dd>Зажать ЛКМ</dd>
         <dt>Вернуться на дорогу</dt><dd>Enter</dd>
@@ -375,7 +383,45 @@ function batch(parent,geo,mat,transforms){
   return m
 }
 
-return {paint,basic,finish,mesh,box,group,geometry,lineTube,batch};
+// Bake only static sibling meshes into their parent's coordinates. Animated
+// groups (hands, sleeves, wheel and blades) still move independently.
+function combineTrim(parent){
+  const sets=new Map()
+  for(const part of parent.children){
+    if(part.isGroup)combineTrim(part)
+    if(!part.isMesh||part.name||part.isInstancedMesh||part.children.length||
+       part.material.transparent||part.material.isShaderMaterial||
+       !part.geometry.attributes.uv||!part.geometry.attributes.normal)continue
+    part.updateMatrix()
+    if(part.matrix.determinant()<=0)continue
+    if(!sets.has(part.material))sets.set(part.material,[])
+    sets.get(part.material).push(part)
+  }
+  for(const [material,parts] of sets){
+    if(parts.length<2)continue
+    const merged=new T.BufferGeometry(),indices=[]
+    const count=parts.reduce((n,p)=>n+p.geometry.attributes.position.count,0)
+    for(const slot of ['position','normal','uv']){
+      const size=slot==='uv'?2:3
+      merged.setAttribute(slot,new T.BufferAttribute(new Float32Array(count*size),size))
+    }
+    let base=0
+    for(const part of parts){
+      const g=part.geometry.clone().applyMatrix4(part.matrix)
+      for(const [key,attr] of Object.entries(merged.attributes))
+        attr.array.set(g.attributes[key].array,base*attr.itemSize)
+      const n=g.attributes.position.count
+      if(g.index)for(const i of g.index.array)indices.push(base+i)
+      else for(let i=0;i<n;i++)indices.push(base+i)
+      base+=n
+      parent.remove(part)
+    }
+    merged.setIndex(indices)
+    mesh(parent,merged,material)
+  }
+}
+
+return {paint,basic,finish,mesh,box,group,geometry,lineTube,batch,combineTrim};
 })();
 modules['world/route']=(()=>{
 // Closed centripetal-like course. Distances s and offsets d are in metres.
@@ -624,6 +670,7 @@ function skyline(scene){
   return (camera,night)=>{
     sky.material.uniforms.night.value=night
     sky.position.copy(camera.position)
+    ridge.visible=night<.96
     ridge.position.copy(camera.position)
     ridge.material.opacity=.74-.717*night
   }
@@ -644,10 +691,13 @@ function snowfall(scene){
   scene.add(snow)
   snow.frustumCulled=false
   const last=new T.Vector3()
-  return (camera,dt,night)=>{
+  return (camera,dt,night,q)=>{
+    g.setDrawRange(0,q.snow)
+    g.attributes.position.clearUpdateRanges()
+    g.attributes.position.addUpdateRange(0,q.snow*3)
     snow.material.opacity=.72-.16*night
     const delta=last.sub(camera.position)
-    for(let i=0;i<pos.length;i+=3){
+    for(let i=0;i<q.snow*3;i+=3){
       pos[i]=T.MathUtils.euclideanModulo(pos[i]+20+delta.x-dt*.42,40)-20
       pos[i+1]=T.MathUtils.euclideanModulo(pos[i+1]+20+delta.y-dt*(1.1+i%7*.18),40)-20
       pos[i+2]=T.MathUtils.euclideanModulo(pos[i+2]+20+delta.z,40)-20
@@ -689,6 +739,7 @@ function terrain(route,scene){
       `)
   }
   const rand=randomSource(432)
+  const spans=[]
   function ribbon(offsets,mat){
     const verts=[],uv=[],idx=[],shades=[]
     const n=Math.ceil(route.length/1.6), m=offsets.length
@@ -706,7 +757,10 @@ function terrain(route,scene){
         if(i&&j)idx.push(k-m-1,k-m,k,k-m-1,k,k-1)
       })
     }
-    const geo=geometry(verts,idx,uv)
+    // Repeat the first 800 m of indices so the rolling window can cross the lap seam.
+    const stride=(m-1)*6
+    const geo=geometry(verts,idx.concat(idx.slice(0,Math.ceil(n*800/route.length)*stride)),uv)
+    spans.push({geo,stride,n})
     geo.setAttribute('color',new T.Float32BufferAttribute(shades,3))
     mat.onBeforeCompile=illuminate
     mat.vertexColors=true
@@ -719,7 +773,12 @@ function terrain(route,scene){
     map:track,bumpMap:track,bumpScale:.003,roughness:1,metalness:0
   }))
   for(const sign of [-1,1])ribbon([4.9,5.25,5.8,6.45,7.3,9,12,16,19,22,24].map(d=>d*sign).sort((a,b)=>a-b),finish(0xd5d4ce,1,0))
-  return (origin,forward,night)=>{
+  return (origin,forward,night,s,fog)=>{
+    const range=Math.min(390,2.95/fog+32)
+    for(const {geo,stride,n} of spans){
+      const start=Math.floor((s-range)*n/route.length)
+      geo.setDrawRange(((start%n+n)%n)*stride,Math.ceil(range*2*n/route.length)*stride)
+    }
     source.value.copy(origin);axis.value.copy(forward);amount.value=night
   }
 }
@@ -753,10 +812,10 @@ function woods(scene,route){
     }
     trees.forEach((list,k)=>{batch(chunk,card,mats[k],list).castShadow=true})
   }
-  return (camera,night)=>{
+  return (camera,night,fog)=>{
     mats.forEach(m=>m.color.setRGB(1-.899*night,1-.919*night,1-.94*night))
     for(const {chunk,center} of groups)
-      chunk.visible=Math.hypot(center.x-camera.position.x,center.z-camera.position.z)<274
+      chunk.visible=Math.hypot(center.x-camera.position.x,center.z-camera.position.z)<Math.min(274,2.5/fog+61)
   }
 }
 
@@ -967,9 +1026,9 @@ function buildWinter(scene,route){
   const daySun=new T.Color(0xffe6c6),moon=new T.Color(0xb6b8b8)
   const cover=terrain(route,scene)
   const sky=skyline(scene),forest=woods(scene,route),lamps=furniture(scene,route),snow=snowfall(scene)
-  return (camera,dt,night,origin,forward,right,pitch)=>{
+  return (camera,dt,night,origin,forward,right,pitch,s,q)=>{
     scene.fog.color.copy(dayFog).lerp(nightFog,night)
-    scene.fog.density=.0082+night*.0165
+    scene.fog.density=.0082+night*.0165+(q.bloom?0:.0035)
     hemi.color.copy(daySky).lerp(nightSky,night)
     hemi.intensity=1.47-night*1.23
     sun.color.copy(daySun).lerp(moon,night)
@@ -984,8 +1043,8 @@ function buildWinter(scene,route){
       beam.target.position.y+=36*pitch-.41
       beam.intensity=night*77
     }
-    cover(origin,forward,night)
-    sky(camera,night);forest(camera,night);lamps(camera,night);snow(camera,dt,night)
+    cover(origin,forward,night,s,scene.fog.density)
+    sky(camera,night);forest(camera,night,scene.fog.density);lamps(camera,night);snow(camera,dt,night,q)
   }
 }
 
@@ -995,9 +1054,9 @@ modules['vehicle/drive']=(()=>{
 const {clamp,angle}=modules['world/route'];
 
 const step=1/120
-const up=[0,13,20,27,34,41]
-const down=[0,0,10,16,22,29,36]
-const ratios=[0,590,395,297,237,197,166]
+const shiftRPM=8000
+const down=[0,0,10,15,20,26,32]
+const ratios=[0,590,395,297,237,197,138]
 const approach=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k))
 
 function newDrive(){
@@ -1028,11 +1087,14 @@ function advance(car,route,keys,dt=step){
   const demand=Math.tan(steerAngle)*v/2.5
   const lateral=Math.abs(demand*v)
   const drive=input>0&&!braking&&!car.shifting
-  const wheelspin=drive?clamp(.24+Math.min(lateral,12)*.046-speed*.009+(bank>4.5?.28:0),0,.87):0
+  const poweredSlide=keys.handbrake&&input>0&&!braking
+  const wheelspin=poweredSlide?.92:drive?clamp(.24+Math.min(lateral,12)*.046-speed*.009+(bank>4.5?.28:0),0,.87):0
   car.spinLoss=approach(car.spinLoss,wheelspin,drive?6:9,dt)
   let a=input*power*grip*(car.shifting&&!braking?.27:1)*(1-.29*car.spinLoss)-9.81*Math.sin(here.pitch)*(bank>4.5?.42:1)
-  if(keys.handbrake||!input&&speed<.1)a=0
-  const decel=(resistance+Math.abs(car.slip)*3.2+(keys.handbrake?5.3:0))*dt
+  // A slipping clutch transmits some torque even with the rear brake held.
+  if(poweredSlide)a*=.78
+  else if(keys.handbrake||!input&&speed<.1)a=0
+  const decel=(resistance+Math.abs(car.slip)*3.2+(poweredSlide?1.95:keys.handbrake?5.3:0))*dt
   const nv=v+a*dt
   car.v=clamp(Math.sign(nv)*Math.max(0,Math.abs(nv)-decel),-9,51)
   car.accel=approach(car.accel,(car.v-v)/dt,5,dt)
@@ -1045,22 +1107,25 @@ function advance(car,route,keys,dt=step){
   const lock=clamp((Math.abs(car.steer)-.055)/.32,0,1)
   const opposite=Math.max(0,-Math.sign(car.steer)*car.lateralLoad)
   const catchDrift=car.slip*steer>0&&Math.abs(car.slip)>.078
-  const impulse=keys.handbrake||catchDrift?0:pace*lock*clamp((opposite-.065)*2.55,0,1)
+  const throttle=input>0&&!braking?1:0
+  const loadSpeed=clamp((v-6)/10,0,1)
+  const impulse=keys.handbrake||catchDrift?0:(throttle?loadSpeed:pace)*lock*
+    clamp((opposite-.065)*(throttle?4.8:2.55),0,1)
   car.lateralLoad=approach(car.lateralLoad,corner,3.8,dt)
   car.transfer=approach(car.transfer,impulse,impulse>car.transfer?24:catchDrift?9:2.9,dt)
-  const transfer=keys.handbrake?0:car.transfer*pace
-  const rear=keys.handbrake?.12:clamp(1-.7*car.spinLoss-(braking?.14:0)-transfer*.21,.34,1)
+  const transfer=keys.handbrake?0:car.transfer*(throttle?loadSpeed:pace)
+  const rear=keys.handbrake?.12:clamp(1-.7*car.spinLoss-(braking?.14:0)-transfer*(.21+.28*throttle),.28,1)
   const speedFactor=clamp(speed/8,0,1)
   const yawLimit=(grip*11.4+1.5)/Math.max(speed,5)
   const turning=clamp(demand,-yawLimit,yawLimit)*(1+speedFactor*(1-rear)*.99)
-    +transfer*car.steer*.27
+    +transfer*car.steer*(.27+.18*throttle)
   const catching=car.slip*car.steer>.001
   car.yawRate=approach(car.yawRate,turning,catching?10:4+rear*4,dt)
   const relax=(2.3+grip*6.2)*rear+(catching?3:0)
   const slipTarget=steerAngle*.38*(1-speedFactor)-car.yawRate*speedFactor*(1-rear*.65)/relax
   // As the body rotates faster than the velocity vector the rear steps
   // outward. Countersteer increases tyre relaxation instead of adding yaw.
-  const excess=catching?0:transfer*clamp(car.yawRate/.38,-1,1)*.115
+  const excess=catching?0:transfer*clamp(car.yawRate/.38,-1,1)*(.115+throttle*.23)
   car.slip=clamp(approach(car.slip,slipTarget-excess,relax,dt),-.68,.68)
   const bankForce=clamp((bank-4.52)*1.8,0,1)*Math.sign(car.d)
   const travel=car.heading+car.slip-bankForce*Math.sign(v)*.23
@@ -1090,16 +1155,19 @@ function advance(car,route,keys,dt=step){
     car.lap++
   }
   const oldGear=car.gear
+  const rpmAt=g=>950+Math.abs(car.v)*(g<0?470:ratios[g])+car.spinLoss*1370
   if(car.v<-.05)car.gear=-1
   else{
     car.gear=Math.max(1,car.gear)
-    while(car.gear<6&&car.v>up[car.gear])car.gear++
-    while(car.gear>1&&car.v<down[car.gear])car.gear--
+    // Shift on engine speed including driven wheel slip. Free revs under
+    // the handbrake do not count as road speed.
+    while(!keys.handbrake&&car.gear<6&&rpmAt(car.gear)>=shiftRPM)car.gear++
+    while(car.gear>1&&car.v<down[car.gear]&&rpmAt(car.gear-1)<shiftRPM-150)car.gear--
   }
   if(car.gear>0&&oldGear>0&&car.gear!==oldGear)car.shifting=.105
-  const ratio=car.gear<0?470:ratios[car.gear]
-  const target=950+Math.abs(car.v)*ratio+car.spinLoss*1370+(keys.handbrake&&keys.gas?3200:0)
-  car.rpm=approach(car.rpm,Math.min(8890,target),car.shifting?15:9,dt)
+  const target=poweredSlide?Math.max(4900,rpmAt(car.gear)+1250):rpmAt(car.gear)
+  const upshift=car.gear>oldGear&&oldGear>0
+  car.rpm=upshift?shiftRPM:approach(car.rpm,Math.min(shiftRPM,target),car.shifting?20:16,dt)
   car.oil=approach(car.oil,76+car.rpm*.0029+(drive?12:0),.018,dt)
   car.phase=(car.phase+dt*car.rpm*Math.PI/30)%(Math.PI*2)
 }
@@ -1326,9 +1394,15 @@ function liveSurface(parent,w,h,x,y,z,px,py,round=false){
   map.minFilter=round?T.LinearMipmapLinearFilter:T.LinearFilter
   const m=new T.MeshBasicMaterial({map,toneMapped:false})
   const face=mesh(parent,round?new T.CircleGeometry(w/2,80):new T.PlaneGeometry(w,h),m,x,y,z)
-  return {face,update(draw,brightness){
+  return {face,update(draw,brightness,scale=1){
+    if(map.image.width!==px*scale){
+      map.dispose()
+      map.image.width=px*scale
+      map.image.height=py*scale
+    }
     const c=map.image.getContext('2d')
     c.save()
+    c.scale(scale,scale)
     c.clearRect(0,0,px,py)
     draw(c)
     c.restore()
@@ -1427,17 +1501,18 @@ function instruments(root,consoleTop,route,metal,black){
   const lenses=faces.map(({dial})=>mesh(root,dial.face.geometry,coating,
     dial.face.position.x,dial.face.position.y,dial.face.position.z+.002))
   let last=-1,navTime=-1,brightness=-1
-  return (car,night,glint,side)=>{
+  return (car,night,glint,side,q)=>{
+    const scale=q.bloom?1:.5
     coating.opacity=.05+glint*.27
     for(const lens of lenses)lens.rotation.z=side*(.18+glint*.82)
-    if(Math.abs(car.time-last)<.016&&Math.abs(night-brightness)<.02)return
+    if(Math.abs(car.time-last)+.0001<1/q.instruments&&Math.abs(night-brightness)<.02)return
     for(const {dial,kind,plate} of faces){
       if(Math.abs(kind)===2&&Math.floor(last)===Math.floor(car.time)&&Math.abs(night-brightness)<.02)continue
-      dial.update(c=>gauge(c,car,kind,plate),.87-night*(kind===0?.38:.12))
+      dial.update(c=>gauge(c,car,kind,plate),.87-night*(kind===0?.38:.12),scale)
     }
-    clock.update(c=>chronograph(c,car.raceTime-car.lapStart),1-.1*night)
-    if(Math.abs(car.time-navTime)>.11||Math.abs(night-brightness)>.02){
-      screen.update(c=>navigation(c,route,car,night),1-.24*night)
+    clock.update(c=>chronograph(c,car.raceTime-car.lapStart),1-.1*night,scale)
+    if(Math.abs(car.time-navTime)>(q.bloom?.14:.33)||Math.abs(night-brightness)>.02){
+      screen.update(c=>navigation(c,route,car,night),1-.24*night,scale)
       navTime=car.time
     }
     last=car.time;brightness=night
@@ -1594,7 +1669,7 @@ function windshield(root,black){
   const c=glass.image.getContext('2d')
   const k=1536/w
   let angle=.032,phase=0,elapsed=1,sweep=false
-  return (car,night,dt,light)=>{
+  return (car,night,dt,light,q)=>{
     uniforms.night.value=night
     uniforms.lamp.value.copy(light)
     const speed=car.wipers||0
@@ -1621,10 +1696,11 @@ function windshield(root,black){
       }
     }
     elapsed+=dt
-    if(elapsed<(sweep?.043:.29))return
+    if(elapsed<(sweep?(q.bloom?.043:.085):(q.bloom?.29:.65)))return
     elapsed=0
     c.clearRect(0,0,1536,566)
-    for(const d of drops){
+    for(let i=0;i<(q.bloom?drops.length:480);i++){
+      const d=drops[i]
       const x=(d.x-x0)*k,y=(top-d.y)*k,r=d.r*k
       c.globalAlpha=d.alpha*(d.y>.22||d.x<-.39||d.x>.77?.88:.38)
       c.strokeStyle='#0a1116ca';c.lineWidth=.86
@@ -1663,13 +1739,15 @@ function glazing(root,m,plate){
   ]
   const update=windshield(root,black)
   let frame=0,lastNight=-1
-  function reflect(renderer,scene,camera,origin,yaw,pitch,night,force){
+  function reflect(renderer,scene,camera,origin,yaw,pitch,night,force,q){
     // Share the world's existing shadow map. Alternate the small render targets.
     const auto=renderer.shadowMap.autoUpdate
     renderer.shadowMap.autoUpdate=false
     const both=force||frame===0||Math.abs(night-lastNight)>.15
     for(const [i,{cam,target,side,material}] of mirrors.entries()){
-      if(!both&&frame%4!==i*2)continue
+      if(!both&&frame%q.mirror!==i*q.mirror/2)continue
+      const scale=q.bloom?1:.5
+      target.setSize((side?272:496)*scale,136*scale)
       cam.position.copy(camera.position)
       cam.position.x-=Math.cos(yaw)*(side?.74:0)
       cam.position.z-=Math.sin(yaw)*(side?.74:0)
@@ -1811,7 +1889,7 @@ return {attachDriver};
 })();
 modules['vehicle/cockpit']=(()=>{
 
-const {mesh,paint,box,group,finish,basic,lineTube}=modules['engine/graphics'];
+const {mesh,paint,box,group,finish,basic,lineTube,combineTrim}=modules['engine/graphics'];
 const {randomSource}=modules['world/route'];
 const {instruments}=modules['vehicle/instruments'];
 const {attachDriver}=modules['vehicle/driver'];
@@ -1826,12 +1904,12 @@ function cushion(parent,material,w,h,d,x,y,z,r=.008){
   s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b)
   s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)
   const bevel=Math.min(.003,r*.46,d*.32)
-  const g=new T.ExtrudeGeometry(s,{depth:d,bevelSegments:3,bevelThickness:bevel,bevelSize:bevel,curveSegments:6})
+  const g=new T.ExtrudeGeometry(s,{depth:d,bevelSegments:2,bevelThickness:bevel,bevelSize:bevel,curveSegments:4})
   g.translate(0,0,-d/2)
   return mesh(parent,g,material,x,y,z)
 }
 function ball(parent,m,w,h,d,...args){
-  const b=mesh(parent,new T.SphereGeometry(1,48,20),m,...args)
+  const b=mesh(parent,new T.SphereGeometry(1,32,14),m,...args)
   b.scale.set(w,h,d)
   return b
 }
@@ -2043,6 +2121,7 @@ function cockpit(route){
   const materials=upholstery()
   const gauges=dashboard(dash,materials,route),turn=steering(dash,materials)
   const glass=glazing(root,materials,cushion)
+  combineTrim(root)
   const fill=new T.HemisphereLight(0xdce9ff,0x89909a,1)
   const key=new T.DirectionalLight(0xffead9,1.9)
   key.position.set(-1.6,2.1,1.35)
@@ -2056,7 +2135,7 @@ function cockpit(route){
     const side=s%92===24?-1:1
     lamps.push({s,side,pos:route.sample(s,side*3.65)})
   }
-  function update(car,night,dt,look,aspect){
+  function update(car,night,dt,look,aspect,q){
     eye.aspect=aspect
     eye.fov=aspect<1.48?Math.min(84,64*1.48/aspect):64
     eye.updateProjectionMatrix()
@@ -2085,13 +2164,52 @@ function cockpit(route){
     key.intensity=2.14-night*2.13
     rim.intensity=night*(.0007+.030*light*light)
     reflected.intensity=night*(.119+.044*light)
-    gauges(car,night,light*night,side)
-    glass.update(car,night,dt,glare)
+    gauges(car,night,light*night,side,q)
+    glass.update(car,night,dt,glare,q)
   }
   return {scene,eye,root,update,glass}
 }
 
 return {cockpit};
+})();
+modules['engine/quality']=(()=>{
+// Fixed pixel budgets keep a 4K desktop from quadrupling the work on a laptop.
+const profiles=[
+  {pixels:260000,snow:580,mirror:12,instruments:18,shadows:false,bloom:false},
+  {pixels:505000,snow:1250,mirror:8,instruments:24,shadows:false,bloom:false},
+  {pixels:960000,snow:2450,mirror:6,instruments:30,shadows:false,bloom:true},
+  {pixels:2350000,snow:4800,mirror:4,instruments:60,shadows:true,bloom:true}
+]
+function qualityControl(device={}){
+  const weak=device.hardwareConcurrency<=4||device.deviceMemory<=4
+  let level=weak?1:2,mode=0,frames=0,seconds=0,fast=0,ceiling=3
+  function select(next){
+    mode=next
+    frames=seconds=fast=0
+    ceiling=3
+    level=mode===1?0:mode===2?3:weak?1:2
+  }
+  function measure(dt){
+    if(mode||!(dt>0))return false
+    seconds+=Math.min(.35,dt)
+    frames++
+    if(seconds<.85||frames<6)return false
+    const fps=frames/seconds
+    frames=seconds=0
+    const before=level
+    if(fps<36&&level>0){
+      ceiling=Math.min(ceiling,level-1)
+      level=Math.max(0,level-(fps<21?2:1))
+    }
+    fast=fps>55?fast+1:0
+    // Do not bounce between GPU budgets on a borderline machine.
+    if(fast>=5&&level<ceiling){level++;fast=0}
+    return before!==level
+  }
+  return {select,measure,get profile(){return profiles[level]},get level(){return level}}
+}
+
+return {profiles,qualityControl};
 })();
 modules['engine/film']=(()=>{
 
@@ -2139,13 +2257,13 @@ function makeFilm(renderer){
       c+=.070270*(texture2D(imageTex,coord+d).rgb+texture2D(imageTex,coord-d).rgb);
       gl_FragColor=vec4(c,1.);
     }`)
-  const grade=material({screen,glow:{value:light.texture},night:{value:0},seed:{value:0}},`
+  const grade=material({screen,bloom:{value:true},glow:{value:light.texture},night:{value:0},seed:{value:0}},`
     varying vec2 coord;
-    uniform sampler2D screen,glow;
+    uniform sampler2D screen,glow; uniform bool bloom;
     uniform float night,seed;
     void main(){
       vec3 col=texture2D(screen,coord).rgb;
-      vec3 mist=texture2D(glow,coord).rgb;
+      vec3 mist=bloom?texture2D(glow,coord).rgb:vec3(0.);
       col+=mist*(.036+.22*night);
       float y=dot(col,vec3(.2126,.7152,.0722));
       float blue=smoothstep(.008,.22,col.b-col.r);
@@ -2160,7 +2278,16 @@ function makeFilm(renderer){
       float grain=fract(52.982*.99996*fract(dot(p,vec2(.06711056,.00583715))))-.5;
       gl_FragColor.rgb+=grain*(.004+.022*night)*smoothstep(.0,.11,gl_FragColor.g);
     }`,true)
-  function resize(w,h){
+  let bloom=true
+  function resize(w,h,q){
+    bloom=q.bloom
+    const samples=q.shadows&&half?2:0
+    if(sceneRT.samples!==samples){
+      sceneRT.dispose()
+      sceneRT.samples=samples
+    }
+    grade.uniforms.glow.value=bloom?light.texture:sceneRT.texture
+    grade.uniforms.bloom.value=bloom
     sceneRT.setSize(w,h)
     for(const t of [light,temp])t.setSize(Math.ceil(w/4),Math.ceil(h/4))
     pixel.value.set(1/w,1/h)
@@ -2176,8 +2303,10 @@ function makeFilm(renderer){
     pass(blur,dst)
   }
   function finish(night){
-    pass(bright,light)
-    soften(light,temp,1.18,0);soften(temp,light,0,1.18)
+    if(bloom){
+      pass(bright,light)
+      soften(light,temp,1.18,0);soften(temp,light,0,1.18)
+    }
     grade.uniforms.night.value=night
     grade.uniforms.seed.value=(grade.uniforms.seed.value+17)%499
     pass(grade,null)
@@ -2189,13 +2318,14 @@ return {makeFilm};
 })();
 modules['engine/view']=(()=>{
 
+const {qualityControl}=modules['engine/quality'];
 const {buildWinter}=modules['world/winter'];
 const {coupe}=modules['vehicle/coupe'];
 const {makeFilm}=modules['engine/film'];
 const {cockpit}=modules['vehicle/cockpit'];
 
 function createView(canvas,route,model){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
+  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.outputColorSpace=T.SRGBColorSpace
   renderer.shadowMap.enabled=true
@@ -2207,19 +2337,25 @@ function createView(canvas,route,model){
   const vehicle=coupe(scene,model), interior=cockpit(route)
   const forward=new T.Vector3(),right=new T.Vector3(),origin=new T.Vector3(),target=new T.Vector3()
   const film=makeFilm(renderer)
-  let density=1
+  const quality=qualityControl(window.navigator)
   function resize(){
     camera.aspect=innerWidth/innerHeight
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5,Math.sqrt(2350000/(innerWidth*innerHeight)))*density)
+    const q=quality.profile
+    renderer.shadowMap.enabled=q.shadows
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5,Math.sqrt(q.pixels/(innerWidth*innerHeight))))
     renderer.setSize(innerWidth,innerHeight,false)
     const size=renderer.getDrawingBufferSize(new T.Vector2())
-    film.resize(size.x,size.y)
+    film.resize(size.x,size.y,q)
   }
   resize()
   window.addEventListener('resize',resize)
-  let samples=0,seconds=0,previous=-1
-  return function draw(car,mode,dt,brake,look,night=0){
+  let previous=-1
+  draw.quality=mode=>{quality.select(mode);resize();previous=-1}
+  return draw
+  function draw(car,mode,dt,brake,look,night=0,elapsed=0){
+    if(quality.measure(elapsed))resize()
+    const q=quality.profile
     renderer.toneMappingExposure=1.04+night*.24
     const p=route.sample(car.s,car.d)
     const yaw=p.yaw+car.heading
@@ -2230,7 +2366,7 @@ function createView(canvas,route,model){
     interior.root.visible=mode===0
     vehicle.root.position.copy(origin)
     vehicle.root.rotation.set(p.pitch+car.accel*.0018,-yaw,car.roll*.65,'YXZ')
-    vehicle.update(car,brake,night)
+    if(mode!==0)vehicle.update(car,brake,night)
     const aspect=camera.aspect
     const fov=mode===-1?(aspect<1?55:40):mode===0?64:62
     if(fov!==camera.fov){
@@ -2263,11 +2399,11 @@ function createView(canvas,route,model){
       camera.rotation.set(p.pitch-(cockpitMode?.065:.042)+car.accel*.002+bob+look.y,
         -yaw+look.x,car.roll,'YXZ')
       if(cockpitMode){
-        interior.update(car,night,dt,look,aspect)
+        interior.update(car,night,dt,look,aspect,q)
       }
     }
-    world(camera,mode===-1?1/30:dt,night,origin,forward,right,p.pitch,car.s)
-    if(mode===0)interior.glass.reflect(renderer,scene,camera,origin,yaw,p.pitch,night,previous!==0)
+    world(camera,mode===-1?1/30:dt,night,origin,forward,right,p.pitch,car.s,q)
+    if(mode===0)interior.glass.reflect(renderer,scene,camera,origin,yaw,p.pitch,night,previous!==0,q)
     film.begin()
     renderer.render(scene,camera)
     if(mode===0){
@@ -2278,15 +2414,6 @@ function createView(canvas,route,model){
     }
     film.finish(night)
     previous=mode
-    if(dt>0&&car.time>0){
-      seconds+=dt
-      samples++
-      if(seconds>=2){
-        const next=samples/seconds<40?Math.max(.63,density-.12):samples/seconds>57?Math.min(1,density+.06):density
-        if(next!==density){density=next;resize()}
-        seconds=samples=0
-      }
-    }
   }
 }
 
@@ -2646,7 +2773,7 @@ async function boot(){
   }
   const draw=createView(el('world'),route,await fetchCar())
   const car=newDrive(),held=new Set(),look={x:0,y:0}
-  let mode=0,state='menu',sound=true,night=true,drag=false,help=false,lastFrame=0,bank=0
+  let graphics=0,mode=0,state='menu',sound=true,night=true,drag=false,help=false,lastFrame=0,bank=0
   let noticeId,best=Infinity
   try{
     const previous=Number(localStorage.getItem('winter-rally-best-4'))
@@ -2668,11 +2795,12 @@ async function boot(){
     noticeId=setTimeout(()=>el('notice').hidden=true,ms)
   }
   function save(){
-    try{localStorage.setItem('apex-rally-v5',JSON.stringify({mode,sound,night}))}catch{}
+    try{localStorage.setItem('apex-rally-v5',JSON.stringify({mode,sound,night,graphics}))}catch{}
   }
   try{
     const p=JSON.parse(localStorage.getItem('apex-rally-v5'))
     if([0,1,2].includes(p?.mode))mode=p.mode
+    if([1,2].includes(p?.graphics))graphics=p.graphics
     sound=p?.sound!==false
     night=p?.night!==false
   }catch{}
@@ -2696,6 +2824,21 @@ async function boot(){
   function redraw(){
     draw(car,cameraMode(),0,false,look,darkness)
   }
+  function qualityLabel(){
+    const label='Графика · '+['Авто','Слабый ПК','Высокая'][graphics]
+    for(const id of ['graphics','graphicsPause'])el(id).textContent=label
+  }
+  function changeQuality(){
+    graphics=(graphics+1)%3
+    draw.quality(graphics)
+    qualityLabel()
+    save()
+    if(state==='play')notify(el('graphics').textContent)
+    else redraw()
+  }
+  if(graphics)draw.quality(graphics)
+  qualityLabel()
+  el('graphics').onclick=el('graphicsPause').onclick=changeQuality
   function lighting(value){
     const changed=night!==value
     night=value
@@ -2784,6 +2927,7 @@ async function boot(){
     if(key==='Space'||key.startsWith('Arrow'))e.preventDefault()
     if(e.repeat)return
     if(key==='KeyC'&&state!=='pause')selectCamera((mode+1)%3)
+    if(key==='KeyG')changeQuality()
     if(key==='KeyN')lighting(!night)
     if(key==='KeyF')fullscreen()
     if(key==='KeyM')el('sound').click()
@@ -2856,7 +3000,8 @@ async function boot(){
       requestAnimationFrame(frame)
       return
     }
-    const dt=lastFrame?Math.min((now-lastFrame)/1000,.1):0
+    const elapsed=lastFrame?(now-lastFrame)/1000:0
+    const dt=Math.min(elapsed,.15)
     lastFrame=now
     const keys={gas:pressed('KeyW','ArrowUp'),brake:pressed('KeyS','ArrowDown'),
       left:pressed('KeyA','ArrowLeft'),right:pressed('KeyD','ArrowRight'),handbrake:held.has('Space')}
@@ -2872,7 +3017,7 @@ async function boot(){
     el('pin').setAttribute('cx',pin[0])
     el('pin').setAttribute('cy',pin[1])
     darkness+=(Number(night)-darkness)*(1-Math.exp(-dt*5.5))
-    draw(car,cameraMode(),state==='play'?dt:state==='menu'?1/30:0,keys.brake||keys.handbrake,look,darkness)
+    draw(car,cameraMode(),state==='play'?dt:state==='menu'?1/30:0,keys.brake||keys.handbrake,look,darkness,state==='play'?elapsed:0)
     requestAnimationFrame(frame)
   }
   window.addEventListener('resize',redraw)
